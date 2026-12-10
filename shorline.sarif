@@ -810,6 +810,56 @@
             "shorline:rule": "java/jca/ec-gen-parameter-spec",
             "shorline:algorithm": "EC-secp256r1"
           }
+        },
+        {
+          "ruleId": "weak-now/md5",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "MD5 is weak now."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/caf%C3%A9%20util/100%25%20%231/Checksums.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/message-digest",
+            "shorline:algorithm": "MD5"
+          }
+        },
+        {
+          "ruleId": "quantum-vulnerable/rsa",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "RSA is quantum-vulnerable."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/caf%C3%A9%20util/100%25%20%231/Checksums.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/key-factory",
+            "shorline:algorithm": "RSA"
+          }
         }
       ]
     }
