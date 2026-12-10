@@ -1,0 +1,817 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Shorline",
+          "semanticVersion": "0.1.0",
+          "informationUri": "https://github.com/userepo/shorline",
+          "rules": [
+            {
+              "id": "weak-now/md2",
+              "name": "MD2 is weak now",
+              "shortDescription": {
+                "text": "MD2 is weak now."
+              },
+              "fullDescription": {
+                "text": "MD2 is obsolete: collision and preimage attacks on it are known. RFC 6149 retired it in 2011. Use SHA-256, SHA-384, SHA-512 or SHA-3."
+              },
+              "help": {
+                "text": "MD2 is obsolete: collision and preimage attacks on it are known. RFC 6149 retired it in 2011.\n\nWhat to do: Use SHA-256, SHA-384, SHA-512 or SHA-3.",
+                "markdown": "MD2 is obsolete: collision and preimage attacks on it are known. RFC 6149 retired it in 2011.\n\n**What to do:** Use SHA-256, SHA-384, SHA-512 or SHA-3."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/md4",
+              "name": "MD4 is weak now",
+              "shortDescription": {
+                "text": "MD4 is weak now."
+              },
+              "fullDescription": {
+                "text": "MD4 is broken: collisions take a fraction of a second, and preimage attacks are known. RFC 6150 retired it in 2011. Use SHA-256, SHA-384, SHA-512 or SHA-3."
+              },
+              "help": {
+                "text": "MD4 is broken: collisions take a fraction of a second, and preimage attacks are known. RFC 6150 retired it in 2011.\n\nWhat to do: Use SHA-256, SHA-384, SHA-512 or SHA-3.",
+                "markdown": "MD4 is broken: collisions take a fraction of a second, and preimage attacks are known. RFC 6150 retired it in 2011.\n\n**What to do:** Use SHA-256, SHA-384, SHA-512 or SHA-3."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/md5",
+              "name": "MD5 is weak now",
+              "shortDescription": {
+                "text": "MD5 is weak now."
+              },
+              "fullDescription": {
+                "text": "MD5 is broken: collisions have been practical since 2004 and have been used to forge certificates. Use SHA-256, SHA-384, SHA-512 or SHA-3."
+              },
+              "help": {
+                "text": "MD5 is broken: collisions have been practical since 2004 and have been used to forge certificates.\n\nWhat to do: Use SHA-256, SHA-384, SHA-512 or SHA-3.",
+                "markdown": "MD5 is broken: collisions have been practical since 2004 and have been used to forge certificates.\n\n**What to do:** Use SHA-256, SHA-384, SHA-512 or SHA-3."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/sha-1",
+              "name": "SHA-1 is weak now",
+              "shortDescription": {
+                "text": "SHA-1 is weak now."
+              },
+              "fullDescription": {
+                "text": "SHA-1 is broken: a collision was published in 2017, and a chosen-prefix collision in 2020. NIST retires SHA-1 by the end of 2030. Use SHA-256, SHA-384, SHA-512 or SHA-3."
+              },
+              "help": {
+                "text": "SHA-1 is broken: a collision was published in 2017, and a chosen-prefix collision in 2020. NIST retires SHA-1 by the end of 2030.\n\nWhat to do: Use SHA-256, SHA-384, SHA-512 or SHA-3.",
+                "markdown": "SHA-1 is broken: a collision was published in 2017, and a chosen-prefix collision in 2020. NIST retires SHA-1 by the end of 2030.\n\n**What to do:** Use SHA-256, SHA-384, SHA-512 or SHA-3."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/des",
+              "name": "DES is weak now",
+              "shortDescription": {
+                "text": "DES is weak now."
+              },
+              "fullDescription": {
+                "text": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005. Use AES in GCM mode, or ChaCha20-Poly1305."
+              },
+              "help": {
+                "text": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305.",
+                "markdown": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/3des",
+              "name": "Triple DES is weak now",
+              "shortDescription": {
+                "text": "Triple DES is weak now."
+              },
+              "fullDescription": {
+                "text": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023. Use AES in GCM mode, or ChaCha20-Poly1305."
+              },
+              "help": {
+                "text": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305.",
+                "markdown": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/rc2",
+              "name": "RC2 is weak now",
+              "shortDescription": {
+                "text": "RC2 is weak now."
+              },
+              "fullDescription": {
+                "text": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack. Use AES in GCM mode, or ChaCha20-Poly1305."
+              },
+              "help": {
+                "text": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305.",
+                "markdown": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/rc4",
+              "name": "RC4 is weak now",
+              "shortDescription": {
+                "text": "RC4 is weak now."
+              },
+              "fullDescription": {
+                "text": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS. Use AES in GCM mode, or ChaCha20-Poly1305."
+              },
+              "help": {
+                "text": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305.",
+                "markdown": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/short-key",
+              "name": "A short RSA, DSA or Diffie-Hellman key is weak now",
+              "shortDescription": {
+                "text": "A short RSA, DSA or Diffie-Hellman key is weak now."
+              },
+              "fullDescription": {
+                "text": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal. Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "help": {
+                "text": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\nWhat to do: Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\n**What to do:** Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/rsa",
+              "name": "RSA is quantum-vulnerable",
+              "shortDescription": {
+                "text": "RSA is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "RSA can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+              },
+              "help": {
+                "text": "RSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
+                "markdown": "RSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/dsa",
+              "name": "DSA is quantum-vulnerable",
+              "shortDescription": {
+                "text": "DSA is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "DSA can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "help": {
+                "text": "DSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "DSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/dh",
+              "name": "Diffie-Hellman is quantum-vulnerable",
+              "shortDescription": {
+                "text": "Diffie-Hellman is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "Diffie-Hellman key agreement can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+              },
+              "help": {
+                "text": "Diffie-Hellman key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "Diffie-Hellman key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/mqv",
+              "name": "MQV is quantum-vulnerable",
+              "shortDescription": {
+                "text": "MQV is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "MQV key agreement can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+              },
+              "help": {
+                "text": "MQV key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "MQV key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/elgamal",
+              "name": "ElGamal is quantum-vulnerable",
+              "shortDescription": {
+                "text": "ElGamal is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "ElGamal encryption can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+              },
+              "help": {
+                "text": "ElGamal encryption can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "ElGamal encryption can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/dhies",
+              "name": "DHIES is quantum-vulnerable",
+              "shortDescription": {
+                "text": "DHIES is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "DHIES (integrated encryption over Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+              },
+              "help": {
+                "text": "DHIES (integrated encryption over Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "DHIES (integrated encryption over Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/ec",
+              "name": "An elliptic-curve key is quantum-vulnerable",
+              "shortDescription": {
+                "text": "An elliptic-curve key is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "An elliptic-curve key can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+              },
+              "help": {
+                "text": "An elliptic-curve key can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
+                "markdown": "An elliptic-curve key can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/ecdsa",
+              "name": "ECDSA is quantum-vulnerable",
+              "shortDescription": {
+                "text": "ECDSA is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "ECDSA can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "help": {
+                "text": "ECDSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "ECDSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/ecdh",
+              "name": "ECDH is quantum-vulnerable",
+              "shortDescription": {
+                "text": "ECDH is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "ECDH (elliptic-curve Diffie-Hellman, X25519 and X448 included) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+              },
+              "help": {
+                "text": "ECDH (elliptic-curve Diffie-Hellman, X25519 and X448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "ECDH (elliptic-curve Diffie-Hellman, X25519 and X448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/ecmqv",
+              "name": "ECMQV is quantum-vulnerable",
+              "shortDescription": {
+                "text": "ECMQV is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+              },
+              "help": {
+                "text": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/ecnr",
+              "name": "ECNR is quantum-vulnerable",
+              "shortDescription": {
+                "text": "ECNR is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "ECNR (the elliptic-curve Nyberg-Rueppel signature) can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "help": {
+                "text": "ECNR (the elliptic-curve Nyberg-Rueppel signature) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "ECNR (the elliptic-curve Nyberg-Rueppel signature) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/ecies",
+              "name": "ECIES is quantum-vulnerable",
+              "shortDescription": {
+                "text": "ECIES is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "ECIES (integrated encryption over elliptic curves) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+              },
+              "help": {
+                "text": "ECIES (integrated encryption over elliptic curves) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "ECIES (integrated encryption over elliptic curves) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/eddsa",
+              "name": "EdDSA is quantum-vulnerable",
+              "shortDescription": {
+                "text": "EdDSA is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "EdDSA (Ed25519 and Ed448 included) can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "help": {
+                "text": "EdDSA (Ed25519 and Ed448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "EdDSA (Ed25519 and Ed448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/sm2",
+              "name": "SM2 is quantum-vulnerable",
+              "shortDescription": {
+                "text": "SM2 is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "SM2 can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+              },
+              "help": {
+                "text": "SM2 can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
+                "markdown": "SM2 can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "weak-now/3des",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "3DES-CBC-PKCS5 is weak now."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Sealing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/cipher",
+            "shorline:algorithm": "3DES-CBC-PKCS5"
+          }
+        },
+        {
+          "ruleId": "weak-now/md5",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "MD5 is weak now."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Sealing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/message-digest",
+            "shorline:algorithm": "MD5"
+          }
+        },
+        {
+          "ruleId": "quantum-vulnerable/ecdh",
+          "ruleIndex": 17,
+          "level": "warning",
+          "message": {
+            "text": "ECDH is quantum-vulnerable."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Sealing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 27
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/key-agreement",
+            "shorline:algorithm": "ECDH"
+          }
+        },
+        {
+          "ruleId": "quantum-vulnerable/ec",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "EC-\\[x\\](1){{0}} is quantum-vulnerable."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Sealing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/ec-gen-parameter-spec",
+            "shorline:algorithm": "EC-[x](1){0}"
+          }
+        },
+        {
+          "ruleId": "quantum-vulnerable/rsa",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "SHA256withRSA is quantum-vulnerable."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Signing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/signature",
+            "shorline:algorithm": "SHA256withRSA"
+          }
+        },
+        {
+          "ruleId": "weak-now/sha-1",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "SHA1withRSA is weak now: it uses SHA-1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Signing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/signature",
+            "shorline:algorithm": "SHA1withRSA"
+          }
+        },
+        {
+          "ruleId": "weak-now/short-key",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "RSA-1024 is weak now: its key is under 2048 bits."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Signing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 18
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/key-pair-generator",
+            "shorline:algorithm": "RSA-1024"
+          }
+        },
+        {
+          "ruleId": "quantum-vulnerable/ec",
+          "ruleIndex": 15,
+          "level": "warning",
+          "message": {
+            "text": "EC-secp256r1 is quantum-vulnerable."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Signing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/ec-gen-parameter-spec",
+            "shorline:algorithm": "EC-secp256r1"
+          }
+        }
+      ]
+    }
+  ]
+}
