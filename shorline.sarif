@@ -224,11 +224,11 @@
                 "text": "A short RSA, DSA or Diffie-Hellman key is weak now."
               },
               "fullDescription": {
-                "text": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal. Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal. Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "help": {
-                "text": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\nWhat to do: Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
-                "markdown": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\n**What to do:** Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\nWhat to do: Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\n**What to do:** Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -691,7 +691,7 @@
           "ruleIndex": 15,
           "level": "warning",
           "message": {
-            "text": "EC-\\[x\\](1){{0}} is quantum-vulnerable."
+            "text": "EC is quantum-vulnerable."
           },
           "locations": [
             {
