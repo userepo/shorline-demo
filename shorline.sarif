@@ -810,6 +810,106 @@
             "shorline:rule": "java/jca/ec-gen-parameter-spec",
             "shorline:algorithm": "EC-secp256r1"
           }
+        },
+        {
+          "ruleId": "quantum-vulnerable/rsa",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "SHA512withRSA is quantum-vulnerable."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Choosing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/signature",
+            "shorline:algorithm": "SHA512withRSA"
+          }
+        },
+        {
+          "ruleId": "quantum-vulnerable/rsa",
+          "ruleIndex": 9,
+          "level": "warning",
+          "message": {
+            "text": "SHA256withRSA is quantum-vulnerable."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Choosing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/signature",
+            "shorline:algorithm": "SHA256withRSA"
+          }
+        },
+        {
+          "ruleId": "weak-now/md5",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "MD5 is weak now."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Choosing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/message-digest",
+            "shorline:algorithm": "MD5"
+          }
+        },
+        {
+          "ruleId": "weak-now/sha-1",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "SHA-1 is weak now."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Choosing.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/message-digest",
+            "shorline:algorithm": "SHA-1"
+          }
         }
       ]
     }
