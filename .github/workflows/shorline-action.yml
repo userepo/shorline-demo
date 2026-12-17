@@ -1,0 +1,99 @@
+# Runs the published Shorline Action as any repository would: the gate, the
+# baseline and code scanning. The code here is insecure on purpose, so the
+# gate has to fail, and a check after it passes only if it did.
+name: Shorline Action
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  VERSION: 0.1.0-rc.5
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  gate:
+    name: Gate and baseline (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-26.04, ubuntu-26.04-arm, macos-26, windows-2025]
+    steps:
+      - uses: actions/checkout@v7
+      - name: Gate, which has to fail
+        id: gate
+        continue-on-error: true
+        uses: userepo/shorline@v0.1.0-rc.5
+        with:
+          fail-on: weak-now
+      - name: Check that the gate failed, at the right version
+        env:
+          OUTCOME: ${{ steps.gate.outcome }}
+          EXIT_CODE: ${{ steps.gate.outputs.exit-code }}
+          CBOM: ${{ steps.gate.outputs.cbom }}
+        run: |
+          echo "outcome $OUTCOME, exit code $EXIT_CODE"
+          if [ "$OUTCOME" != failure ] || [ "$EXIT_CODE" != 1 ]; then
+            echo "::error::expected the outcome failure with exit code 1"
+            exit 1
+          fi
+          grep -F "\"version\": \"$VERSION\"" "$CBOM"
+          cp "$CBOM" baseline.cdx.json
+      - name: Gate with a baseline, which has to pass
+        uses: userepo/shorline@v0.1.0-rc.5
+        with:
+          fail-on: quantum-vulnerable
+          baseline: baseline.cdx.json
+      - name: Add a new use of MD5
+        run: |
+          cat > src/main/java/org/harborline/ledger/Added.java <<'JAVA'
+          package org.harborline.ledger;
+
+          import java.security.MessageDigest;
+
+          final class Added {
+              MessageDigest sum() throws Exception {
+                  return MessageDigest.getInstance("MD5");
+              }
+          }
+          JAVA
+      - name: Gate with a baseline and a new use, which has to fail
+        id: added
+        continue-on-error: true
+        uses: userepo/shorline@v0.1.0-rc.5
+        with:
+          fail-on: quantum-vulnerable
+          baseline: baseline.cdx.json
+      - name: Check that the new use failed the gate
+        env:
+          OUTCOME: ${{ steps.added.outcome }}
+          EXIT_CODE: ${{ steps.added.outputs.exit-code }}
+        run: |
+          echo "outcome $OUTCOME, exit code $EXIT_CODE"
+          if [ "$OUTCOME" != failure ] || [ "$EXIT_CODE" != 1 ]; then
+            echo "::error::expected the outcome failure with exit code 1"
+            exit 1
+          fi
+
+  code-scanning:
+    name: Code scanning
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: userepo/shorline@v0.1.0-rc.5
+        with:
+          code-scanning: true
+          category: shorline-action
