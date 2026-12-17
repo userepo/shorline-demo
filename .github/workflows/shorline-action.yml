@@ -12,7 +12,7 @@ permissions:
   contents: read
 
 env:
-  VERSION: 0.1.0-rc.5
+  VERSION: 0.1.0
 
 defaults:
   run:
@@ -32,7 +32,7 @@ jobs:
       - name: Gate, which has to fail
         id: gate
         continue-on-error: true
-        uses: userepo/shorline@v0.1.0-rc.5
+        uses: userepo/shorline@v0.1.0
         with:
           fail-on: weak-now
       - name: Check that the gate failed, at the right version
@@ -49,7 +49,7 @@ jobs:
           grep -F "\"version\": \"$VERSION\"" "$CBOM"
           cp "$CBOM" baseline.cdx.json
       - name: Gate with a baseline, which has to pass
-        uses: userepo/shorline@v0.1.0-rc.5
+        uses: userepo/shorline@v0.1.0
         with:
           fail-on: quantum-vulnerable
           baseline: baseline.cdx.json
@@ -69,7 +69,7 @@ jobs:
       - name: Gate with a baseline and a new use, which has to fail
         id: added
         continue-on-error: true
-        uses: userepo/shorline@v0.1.0-rc.5
+        uses: userepo/shorline@v0.1.0
         with:
           fail-on: quantum-vulnerable
           baseline: baseline.cdx.json
@@ -93,7 +93,7 @@ jobs:
       security-events: write
     steps:
       - uses: actions/checkout@v7
-      - uses: userepo/shorline@v0.1.0-rc.5
+      - uses: userepo/shorline@v0.1.0
         with:
           code-scanning: true
           category: shorline-action
