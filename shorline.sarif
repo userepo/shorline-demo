@@ -6,7 +6,7 @@
       "tool": {
         "driver": {
           "name": "Shorline",
-          "semanticVersion": "0.1.0",
+          "semanticVersion": "0.2.0",
           "informationUri": "https://github.com/userepo/shorline",
           "rules": [
             {
@@ -120,11 +120,11 @@
                 "text": "DES is weak now."
               },
               "fullDescription": {
-                "text": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005. Use AES in GCM mode, or ChaCha20-Poly1305."
+                "text": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005. Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
               },
               "help": {
-                "text": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305.",
-                "markdown": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305."
+                "text": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does.",
+                "markdown": "DES has a 56-bit key, which was first found by brute force in 1998. NIST withdrew the standard in 2005.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -146,11 +146,11 @@
                 "text": "Triple DES is weak now."
               },
               "fullDescription": {
-                "text": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023. Use AES in GCM mode, or ChaCha20-Poly1305."
+                "text": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023. Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
               },
               "help": {
-                "text": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305.",
-                "markdown": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305."
+                "text": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does.",
+                "markdown": "Triple DES has a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016). NIST disallows it for encryption after 2023.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -172,11 +172,11 @@
                 "text": "RC2 is weak now."
               },
               "fullDescription": {
-                "text": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack. Use AES in GCM mode, or ChaCha20-Poly1305."
+                "text": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack. Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
               },
               "help": {
-                "text": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305.",
-                "markdown": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305."
+                "text": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does.",
+                "markdown": "RC2 dates from 1987. It has a 64-bit block, is often used with 40-bit keys, and has a known related-key attack.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -198,11 +198,37 @@
                 "text": "RC4 is weak now."
               },
               "fullDescription": {
-                "text": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS. Use AES in GCM mode, or ChaCha20-Poly1305."
+                "text": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS. Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
               },
               "help": {
-                "text": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305.",
-                "markdown": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305."
+                "text": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does.",
+                "markdown": "RC4's keystream is biased, which has been used to recover plaintext. RFC 7465 forbids it in TLS.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/64-bit-block",
+              "name": "A cipher with a 64-bit block is weak now",
+              "shortDescription": {
+                "text": "A cipher with a 64-bit block is weak now."
+              },
+              "fullDescription": {
+                "text": "Blowfish, CAST5, IDEA, Skipjack, TEA, XTEA and RC5 have a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016): after about 32 GB, blocks start to repeat. NIST approves none of them for encryption. Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
+              },
+              "help": {
+                "text": "Blowfish, CAST5, IDEA, Skipjack, TEA, XTEA and RC5 have a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016): after about 32 GB, blocks start to repeat. NIST approves none of them for encryption.\n\nWhat to do: Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does.",
+                "markdown": "Blowfish, CAST5, IDEA, Skipjack, TEA, XTEA and RC5 have a 64-bit block, so a key that encrypts much data leaks plaintext (Sweet32, 2016): after about 32 GB, blocks start to repeat. NIST approves none of them for encryption.\n\n**What to do:** Use AES in GCM mode, or ChaCha20-Poly1305. For a key from a password, derive it with PBKDF2, as PBEWithHmacSHA256AndAES_256 does."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -224,11 +250,37 @@
                 "text": "A short RSA, DSA or Diffie-Hellman key is weak now."
               },
               "fullDescription": {
-                "text": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal. Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal. Use a key of at least 2048 bits now. For DSA, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "help": {
-                "text": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\nWhat to do: Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
-                "markdown": "A key with a modulus under 2048 bits gives less than 112 bits of security, the least NIST SP 800-131A accepts. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\n**What to do:** Use a key of at least 2048 bits now. These algorithms are also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\nWhat to do: Use a key of at least 2048 bits now. For DSA, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\n**What to do:** Use a key of at least 2048 bits now. For DSA, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "weak-now"
+                ],
+                "precision": "high",
+                "security-severity": "7.5"
+              }
+            },
+            {
+              "id": "weak-now/retired-tls",
+              "name": "A retired SSL or TLS version is weak now",
+              "shortDescription": {
+                "text": "A retired SSL or TLS version is weak now."
+              },
+              "fullDescription": {
+                "text": "SSL 2.0, SSL 3.0, TLS 1.0, TLS 1.1 and DTLS 1.0 are retired: RFC 6176, RFC 7568 and RFC 8996 forbid them. Current JDKs turn them off, so a client that asks for one may not connect at all. A server made with a name those JDKs still accept is not limited by it: it runs TLS 1.3 and TLS 1.2 all the same, or DTLS 1.2 over datagrams. Ask for TLS, which gives TLS 1.3 and TLS 1.2 in current JDKs, or for TLSv1.3 by name. For datagrams, ask for DTLS."
+              },
+              "help": {
+                "text": "SSL 2.0, SSL 3.0, TLS 1.0, TLS 1.1 and DTLS 1.0 are retired: RFC 6176, RFC 7568 and RFC 8996 forbid them. Current JDKs turn them off, so a client that asks for one may not connect at all. A server made with a name those JDKs still accept is not limited by it: it runs TLS 1.3 and TLS 1.2 all the same, or DTLS 1.2 over datagrams.\n\nWhat to do: Ask for TLS, which gives TLS 1.3 and TLS 1.2 in current JDKs, or for TLSv1.3 by name. For datagrams, ask for DTLS.",
+                "markdown": "SSL 2.0, SSL 3.0, TLS 1.0, TLS 1.1 and DTLS 1.0 are retired: RFC 6176, RFC 7568 and RFC 8996 forbid them. Current JDKs turn them off, so a client that asks for one may not connect at all. A server made with a name those JDKs still accept is not limited by it: it runs TLS 1.3 and TLS 1.2 all the same, or DTLS 1.2 over datagrams.\n\n**What to do:** Ask for TLS, which gives TLS 1.3 and TLS 1.2 in current JDKs, or for TLSv1.3 by name. For datagrams, ask for DTLS."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -253,8 +305,60 @@
                 "text": "RSA can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
               },
               "help": {
-                "text": "RSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
-                "markdown": "RSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+                "text": "RSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
+                "markdown": "RSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/rsa-x931",
+              "name": "An RSA signature in the X9.31 format is quantum-vulnerable",
+              "shortDescription": {
+                "text": "An RSA signature in the X9.31 format is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "An RSA signature in the X9.31 format can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "help": {
+                "text": "An RSA signature in the X9.31 format can be broken by a large quantum computer running Shor's algorithm.\n\nNIST no longer approves X9.31 for new signatures: FIPS 186-5 removed the format from the standard in 2023.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "An RSA signature in the X9.31 format can be broken by a large quantum computer running Shor's algorithm.\n\nNIST no longer approves X9.31 for new signatures: FIPS 186-5 removed the format from the standard in 2023.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/rsa-pkcs1",
+              "name": "RSA encryption with PKCS #1 v1.5 padding is quantum-vulnerable",
+              "shortDescription": {
+                "text": "RSA encryption with PKCS #1 v1.5 padding is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "RSA encryption with PKCS #1 v1.5 padding can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+              },
+              "help": {
+                "text": "RSA encryption with PKCS #1 v1.5 padding can be broken by a large quantum computer running Shor's algorithm.\n\nNIST no longer approves this padding for key transport: SP 800-131A disallows it after 2023. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
+                "markdown": "RSA encryption with PKCS #1 v1.5 padding can be broken by a large quantum computer running Shor's algorithm.\n\nNIST no longer approves this padding for key transport: SP 800-131A disallows it after 2023. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -279,8 +383,8 @@
                 "text": "DSA can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "help": {
-                "text": "DSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
-                "markdown": "DSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "DSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST no longer approves DSA for new signatures: since 2023, FIPS 186-5 keeps it only to verify existing ones.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "DSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST no longer approves DSA for new signatures: since 2023, FIPS 186-5 keeps it only to verify existing ones.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -305,8 +409,8 @@
                 "text": "Diffie-Hellman key agreement can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
               },
               "help": {
-                "text": "Diffie-Hellman key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
-                "markdown": "Diffie-Hellman key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+                "text": "Diffie-Hellman key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "Diffie-Hellman key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -331,8 +435,8 @@
                 "text": "MQV key agreement can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
               },
               "help": {
-                "text": "MQV key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
-                "markdown": "MQV key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+                "text": "MQV key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "MQV key agreement can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -357,8 +461,8 @@
                 "text": "ElGamal encryption can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
               },
               "help": {
-                "text": "ElGamal encryption can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
-                "markdown": "ElGamal encryption can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+                "text": "ElGamal encryption can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "ElGamal encryption can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -383,8 +487,8 @@
                 "text": "DHIES (integrated encryption over Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
               },
               "help": {
-                "text": "DHIES (integrated encryption over Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
-                "markdown": "DHIES (integrated encryption over Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+                "text": "DHIES (integrated encryption over Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "DHIES (integrated encryption over Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -409,8 +513,8 @@
                 "text": "An elliptic-curve key can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
               },
               "help": {
-                "text": "An elliptic-curve key can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
-                "markdown": "An elliptic-curve key can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+                "text": "An elliptic-curve key can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
+                "markdown": "An elliptic-curve key can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -435,8 +539,8 @@
                 "text": "ECDSA can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "help": {
-                "text": "ECDSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
-                "markdown": "ECDSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "ECDSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "ECDSA can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -458,11 +562,37 @@
                 "text": "ECDH is quantum-vulnerable."
               },
               "fullDescription": {
-                "text": "ECDH (elliptic-curve Diffie-Hellman, X25519 and X448 included) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+                "text": "ECDH (elliptic-curve Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
               },
               "help": {
-                "text": "ECDH (elliptic-curve Diffie-Hellman, X25519 and X448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
-                "markdown": "ECDH (elliptic-curve Diffie-Hellman, X25519 and X448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+                "text": "ECDH (elliptic-curve Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "ECDH (elliptic-curve Diffie-Hellman) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/xdh",
+              "name": "Key agreement with X25519 or X448 is quantum-vulnerable",
+              "shortDescription": {
+                "text": "Key agreement with X25519 or X448 is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "Key agreement with X25519 or X448 can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
+              },
+              "help": {
+                "text": "Key agreement with X25519 or X448 can be broken by a large quantum computer running Shor's algorithm.\n\nX25519 and X448 are widely used, and nothing breaks them today. A quantum computer will, as it will ECDH on any curve. NIST's transition dates are for the algorithms it approves. It does not approve these two, so they have no date. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "Key agreement with X25519 or X448 can be broken by a large quantum computer running Shor's algorithm.\n\nX25519 and X448 are widely used, and nothing breaks them today. A quantum computer will, as it will ECDH on any curve. NIST's transition dates are for the algorithms it approves. It does not approve these two, so they have no date. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -487,8 +617,8 @@
                 "text": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
               },
               "help": {
-                "text": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
-                "markdown": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+                "text": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -513,8 +643,8 @@
                 "text": "ECNR (the elliptic-curve Nyberg-Rueppel signature) can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "help": {
-                "text": "ECNR (the elliptic-curve Nyberg-Rueppel signature) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
-                "markdown": "ECNR (the elliptic-curve Nyberg-Rueppel signature) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "ECNR (the elliptic-curve Nyberg-Rueppel signature) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "ECNR (the elliptic-curve Nyberg-Rueppel signature) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -539,8 +669,8 @@
                 "text": "ECIES (integrated encryption over elliptic curves) can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203)."
               },
               "help": {
-                "text": "ECIES (integrated encryption over elliptic curves) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
-                "markdown": "ECIES (integrated encryption over elliptic curves) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+                "text": "ECIES (integrated encryption over elliptic curves) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
+                "markdown": "ECIES (integrated encryption over elliptic curves) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -565,8 +695,8 @@
                 "text": "EdDSA (Ed25519 and Ed448 included) can be broken by a large quantum computer running Shor's algorithm. Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "help": {
-                "text": "EdDSA (Ed25519 and Ed448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
-                "markdown": "EdDSA (Ed25519 and Ed448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "EdDSA (Ed25519 and Ed448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035.\n\nWhat to do: Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "EdDSA (Ed25519 and Ed448 included) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035.\n\n**What to do:** Move to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -591,8 +721,8 @@
                 "text": "SM2 can be broken by a large quantum computer running Shor's algorithm. Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
               },
               "help": {
-                "text": "SM2 can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
-                "markdown": "SM2 can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 deprecates quantum-vulnerable public-key algorithms that give 112 bits of security after 2030, and disallows all of them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
+                "text": "SM2 can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures.",
+                "markdown": "SM2 can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203) for key establishment and encryption, and to ML-DSA (FIPS 204) or SLH-DSA (FIPS 205) for signatures."
               },
               "defaultConfiguration": {
                 "level": "warning"
@@ -663,7 +793,7 @@
         },
         {
           "ruleId": "quantum-vulnerable/ecdh",
-          "ruleIndex": 17,
+          "ruleIndex": 21,
           "level": "warning",
           "message": {
             "text": "ECDH is quantum-vulnerable."
@@ -688,10 +818,10 @@
         },
         {
           "ruleId": "quantum-vulnerable/ec",
-          "ruleIndex": 15,
+          "ruleIndex": 19,
           "level": "warning",
           "message": {
-            "text": "EC-\\[x\\](1){{0}} is quantum-vulnerable."
+            "text": "EC is quantum-vulnerable."
           },
           "locations": [
             {
@@ -713,7 +843,7 @@
         },
         {
           "ruleId": "quantum-vulnerable/rsa",
-          "ruleIndex": 9,
+          "ruleIndex": 11,
           "level": "warning",
           "message": {
             "text": "SHA256withRSA is quantum-vulnerable."
@@ -763,7 +893,7 @@
         },
         {
           "ruleId": "weak-now/short-key",
-          "ruleIndex": 8,
+          "ruleIndex": 9,
           "level": "error",
           "message": {
             "text": "RSA-1024 is weak now: its key is under 2048 bits."
@@ -788,7 +918,7 @@
         },
         {
           "ruleId": "quantum-vulnerable/ec",
-          "ruleIndex": 15,
+          "ruleIndex": 19,
           "level": "warning",
           "message": {
             "text": "EC-secp256r1 is quantum-vulnerable."
