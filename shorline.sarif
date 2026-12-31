@@ -6,7 +6,7 @@
       "tool": {
         "driver": {
           "name": "Shorline",
-          "semanticVersion": "0.3.0",
+          "semanticVersion": "0.4.0",
           "informationUri": "https://github.com/userepo/shorline",
           "rules": [
             {
@@ -250,11 +250,11 @@
                 "text": "A short RSA, DSA or Diffie-Hellman key is weak now."
               },
               "fullDescription": {
-                "text": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal. Use a key of at least 2048 bits now. For DSA, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, SRP, J-PAKE, DHIES and ElGamal. Use a key of at least 2048 bits now. For DSA, SRP, J-PAKE, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "help": {
-                "text": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\nWhat to do: Use a key of at least 2048 bits now. For DSA, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
-                "markdown": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, DHIES and ElGamal.\n\n**What to do:** Use a key of at least 2048 bits now. For DSA, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
+                "text": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, SRP, J-PAKE, DHIES and ElGamal.\n\nWhat to do: Use a key of at least 2048 bits now. For DSA, SRP, J-PAKE, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205).",
+                "markdown": "A key with a modulus under 2048 bits is too short: NIST SP 800-131A accepts none under 2048 bits, which give less than 112 bits of security. That holds for RSA, DSA, Diffie-Hellman, MQV, SRP, J-PAKE, DHIES and ElGamal.\n\n**What to do:** Use a key of at least 2048 bits now. For DSA, SRP, J-PAKE, DHIES and ElGamal a longer key is not enough: NIST does not approve them for new use. Every algorithm named here is also quantum-vulnerable, so plan the move to ML-KEM (FIPS 203), ML-DSA (FIPS 204) or SLH-DSA (FIPS 205)."
               },
               "defaultConfiguration": {
                 "level": "error"
@@ -619,6 +619,84 @@
               "help": {
                 "text": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: Move to ML-KEM (FIPS 203).",
                 "markdown": "ECMQV (elliptic-curve MQV key agreement) can be broken by a large quantum computer running Shor's algorithm.\n\nNIST IR 8547 sets two dates for the quantum-vulnerable public-key algorithms NIST approves: deprecated after 2030, disallowed after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** Move to ML-KEM (FIPS 203)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/srp",
+              "name": "SRP is quantum-vulnerable",
+              "shortDescription": {
+                "text": "SRP is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "SRP (the Secure Remote Password protocol) can be broken by a large quantum computer running Shor's algorithm. NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection."
+              },
+              "help": {
+                "text": "SRP (the Secure Remote Password protocol) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection.",
+                "markdown": "SRP (the Secure Remote Password protocol) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/j-pake",
+              "name": "J-PAKE is quantum-vulnerable",
+              "shortDescription": {
+                "text": "J-PAKE is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "J-PAKE (key agreement from a password) can be broken by a large quantum computer running Shor's algorithm. NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection."
+              },
+              "help": {
+                "text": "J-PAKE (key agreement from a password) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection.",
+                "markdown": "J-PAKE (key agreement from a password) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "quantum-vulnerable"
+                ],
+                "precision": "high",
+                "security-severity": "5.0"
+              }
+            },
+            {
+              "id": "quantum-vulnerable/ec-j-pake",
+              "name": "EC-J-PAKE is quantum-vulnerable",
+              "shortDescription": {
+                "text": "EC-J-PAKE is quantum-vulnerable."
+              },
+              "fullDescription": {
+                "text": "EC-J-PAKE (J-PAKE over an elliptic curve) can be broken by a large quantum computer running Shor's algorithm. NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection."
+              },
+              "help": {
+                "text": "EC-J-PAKE (J-PAKE over an elliptic curve) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\nWhat to do: NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection.",
+                "markdown": "EC-J-PAKE (J-PAKE over an elliptic curve) can be broken by a large quantum computer running Shor's algorithm.\n\nThis algorithm is not among the quantum-vulnerable algorithms NIST approves. NIST IR 8547 deprecates those after 2030 and disallows them after 2035. What is encrypted today can be recorded and decrypted once such a computer exists, so data that must stay secret for years is at risk now.\n\n**What to do:** NIST has no quantum-safe standard for agreeing a key from a password. Connect with ML-KEM (FIPS 203) and a server certificate, as TLS 1.3 can, and check the password inside that connection."
               },
               "defaultConfiguration": {
                 "level": "warning"
