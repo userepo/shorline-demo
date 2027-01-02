@@ -820,6 +820,48 @@
       },
       "results": [
         {
+          "ruleId": "weak-now/sha-1",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "SHA-1 is weak now. It is a default: code elsewhere can pick another algorithm. A call in another file passes the name: [src/main/java/org/harborline/ledger/Receipts.java line 6](1)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Digests.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Receipts.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              },
+              "message": {
+                "text": "The name is passed here."
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/message-digest",
+            "shorline:algorithm": "SHA-1"
+          }
+        },
+        {
           "ruleId": "weak-now/3des",
           "ruleIndex": 5,
           "level": "error",
@@ -1017,6 +1059,63 @@
           "properties": {
             "shorline:rule": "java/jca/ec-gen-parameter-spec",
             "shorline:algorithm": "EC-secp256r1"
+          }
+        },
+        {
+          "ruleId": "weak-now/md5",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "MD5 is weak now. It is a default: code elsewhere can pick another algorithm. Calls in other files pass the name: [src/main/java/org/harborline/ledger/Receipts.java line 10](1) and [this call](2)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Stamps.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "relatedLocations": [
+            {
+              "id": 1,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/main/java/org/harborline/ledger/Receipts.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10
+                }
+              },
+              "message": {
+                "text": "The name is passed here."
+              }
+            },
+            {
+              "id": 2,
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tools/%5Bsee%5D%28docs%29/Labels.java",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6
+                }
+              },
+              "message": {
+                "text": "The name is passed here."
+              }
+            }
+          ],
+          "properties": {
+            "shorline:rule": "java/jca/message-digest",
+            "shorline:algorithm": "MD5"
           }
         }
       ]
