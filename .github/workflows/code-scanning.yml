@@ -2,7 +2,7 @@ name: Code scanning
 
 on:
   push:
-    branches: [main]
+    branches: [main, callers-base]
   pull_request:
 
 jobs:
